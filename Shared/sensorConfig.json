@@ -1,0 +1,28 @@
+{
+  "sensors": [
+    {
+      "id": 1,
+      "type": "Temperature",
+      "unit": "°C",
+      "minValue": -20,
+      "maxValue": 80,
+      "intervalMs": 1000
+    },
+    {
+      "id": 2,
+      "type": "Pressure",
+      "unit": "hPa",
+      "minValue": 950,
+      "maxValue": 1050,
+      "intervalMs": 2000
+    },
+    {
+      "id": 3,
+      "type": "Heading",
+      "unit": "°",
+      "minValue": 0,
+      "maxValue": 360,
+      "intervalMs": 500
+    }
+  ]
+}
