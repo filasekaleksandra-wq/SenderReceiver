@@ -1,4 +1,3 @@
-// Jakość odczytu — trzy możliwe wartości
 namespace SenderReceiver.Shared;
 public enum Quality
 {
@@ -7,7 +6,6 @@ public enum Quality
     Alarm
 }
  
-// Klasa reprezentująca jeden telegram
 public class Telegram
 {
     public int SensorId { get; set; }
@@ -15,14 +13,11 @@ public class Telegram
     public double Value { get; set; }
     public Quality Quality { get; set; }
 
-    // Zamienia obiekt na tekst w formacie $FIX, 3, Heading, 192, Normal*
     public override string ToString()
     {
         return $"$FIX, {SensorId}, {Type}, {Value.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}, {Quality}*";
     }
 
-    // Parsuje tekst z powrotem do obiektu Telegram
-    // Używane przez odbiornik gdy dostanie wiadomość
     public static Telegram Parse(string raw)
 {
     var cleaned = raw.Replace("$FIX,", "").Replace("*", "").Trim();

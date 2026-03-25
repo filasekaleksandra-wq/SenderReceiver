@@ -1,12 +1,7 @@
-﻿// Receiver/Program.cs
-// Punkt startowy programu odbiornika.
-// Wczytuje konfigurację i uruchamia aktywne odbiorniki.
- 
-using System.Text.Json;
+﻿using System.Text.Json;
 using SenderReceiver.Shared;
 using SenderReceiver.Receiver;
 
-// Można podać nazwę odbiornika jako argument: dotnet run -- MainDisplay
 string? filterName = args.Length > 0 ? args[0] : null;
 string receiverConfigPath = args.Length > 1 ? args[1] : "..\\Shared\\receiverConfig.json";
  
@@ -26,7 +21,6 @@ if (config == null)
     return;
 }
  
-// Filtrujemy: tylko aktywne, opcjonalnie tylko o podanej nazwie
 var toStart = config.Receivers
     .Where(r => r.Active)
     .Where(r => filterName == null || r.Name == filterName)
@@ -40,7 +34,6 @@ if (toStart.Count == 0)
  
 Console.WriteLine($"Starting {toStart.Count} receiver(s)...");
  
-// CancellationToken do zatrzymania przez Ctrl+C
 using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) =>
 {
@@ -48,8 +41,7 @@ Console.CancelKeyPress += (_, e) =>
     Console.WriteLine("\nShutting down receivers...");
     cts.Cancel();
 };
- 
-// Uruchamiamy wszystkie odbiorniki równolegle
+ //rownolegle uruchomienie odbiornikow
 var tasks = toStart.Select(r =>
 {
     var receiver = new TelegramReceiver(r);

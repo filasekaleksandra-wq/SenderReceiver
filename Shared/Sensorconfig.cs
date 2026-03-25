@@ -12,7 +12,7 @@ public class SensorDefinition
     public int IntervalMs { get; set; }
 }
  
-// Wrapper
+
 public class SensorConfig
 {
     public List<SensorDefinition> Sensors { get; set; } = new();
@@ -27,7 +27,7 @@ public class ReceiverDefinition
     public bool Active { get; set; }
 }
  
-// Wrapper
+
 public class ReceiverConfig
 {
     public List<ReceiverDefinition> Receivers { get; set; } = new();

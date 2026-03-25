@@ -38,7 +38,7 @@ public class TelegramReceiver
             }
             catch (Exception ex) when (ex is SocketException or IOException)
             {
-                // timeout lub brak danych — czekamy dalej
+                
             }
             catch (Exception ex)
             {
